@@ -19,7 +19,7 @@ let
       "entity"
     ] (l: relata.${l});
   drv = derivation {
-    name = "xvww";
+    name = "drv-name-not-rendered";
     system = "x86_64-linux";
     builder = "/bin/sh";
   };
