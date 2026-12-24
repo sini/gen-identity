@@ -78,11 +78,13 @@ nix repl --impure --file ci/repl.nix
 and `nix flake check ./ci` are unguarded: they read a git-filtered copy of the tree, so an untracked
 cell is silently absent and the run stays green.
 
-75 cells across five suites: `identity-encoding` (the laws, the domain, the forgery arms, both
-boundary straddles), `purity` (the dependency-free invariant, with its two controls),
-`string-context`, `surface` (the export pin), and `refusal-attribution` (golden digests over
-hand-written preimages, and catchability). `testsError` holds 12 more that pin a refusal's
-message: 2 in `ci/tests-error.nix` and 10 in `ci/tests/refusal-attribution.nix`.
+78 cells across seven suites: `identity-encoding` (the laws, the domain, the forgery arms, both
+boundary straddles), `mint-equality` (byte equality with the reference encoder in
+`ci/mint-reference`, over a traced corpus and the edge domain), `purity` (the dependency-free
+invariant, with its two controls), `string-context` and `string-context-lazy`, `surface` (the
+export pin), and `mint-refusal-attribution` (golden digests over hand-written preimages, and
+catchability). `testsError` holds 13 more that pin a refusal's message: 2 in
+`ci/tests-error.nix` and 11 in `ci/tests/refusal-attribution.nix`.
 
 ## Theory
 
